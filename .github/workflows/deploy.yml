@@ -28,3 +28,14 @@ jobs:
         with:
           name: MyStack
           template: lab-network.yaml
+
+      - name: Deploy application stack
+        id: app
+        uses: aws-actions/aws-cloudformation-github-deploy@v2
+        with:
+          name: MyAppStack
+          template: lab-application.yaml
+          parameter-overrides: NetworkStackName=MyStack
+
+      - name: Show application URL
+        run: echo "URL de la aplicación ${{ steps.app.outputs.URL }}"
